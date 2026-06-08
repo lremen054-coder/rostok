@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Росток — агентство недвижимости в Москве и области. Квартиры, дома, участки и офисы: каталог, фильтр по цене, ипотека, заявки на просмотр и контакты.">
+  <title>Росток — недвижимость в Москве и области</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f5f1;
+      --surface: #ffffff;
+      --surface-2: #f0f1ed;
+      --text: #141414;
+      --muted: #70706a;
+      --muted-2: #96968f;
+      --line: #deded7;
+      --green: #0f5a3a;
+      --green-dark: #0a3d29;
+      --green-soft: #e6f0ea;
+      --danger: #e34b3f;
+      --shadow: 0 18px 60px rgba(20, 20, 20, .08);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; background: var(--bg); }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input, select { font: inherit; }
+
+    button { border: 0; cursor: pointer; background: transparent; }
+
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(245, 245, 241, .92);
+      border-bottom: 1px solid rgba(222, 222, 215, .8);
+      backdrop-filter: blur(18px);
+      transition: box-shadow .28s var(--ease), background .28s var(--ease);
+    }
+
+    .header.scrolled {
+      background: rgba(245, 245, 241, .98);
+      box-shadow: 0 8px 34px rgba(20, 20, 20, .08);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: grid;
+      grid-template-columns: 190px 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      font-size: 25px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .nav { display: flex; justify-content: center; align-items: center; gap: 6px; }
+
+    .nav a {
+      padding: 11px 14px;
+      border-radius: 999px;
+      color: #3e3e3a;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .28s var(--ease), color .28s var(--ease);
+    }
+
+    .nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); }
+
+    .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+
+    .header-city {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: #3e3e3a;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .phone-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .28s var(--ease), background .28s var(--ease), opacity .28s var(--ease);
+    }
+
+    .phone-btn:hover { transform: translateY(-1px); background: var(--green); }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      z-index: 90;
+      top: 72px;
+      left: 0;
+      right: 0;
+      padding: 12px 20px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 245, 241, .98);
+      backdrop-filter: blur(18px);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    section { padding: 78px 0; }
+
+    .hero { padding: 42px 0 54px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: .98fr 1.02fr;
+      gap: 24px;
+      border-radius: 34px;
+      background:
+        linear-gradient(90deg, rgba(20,20,20,.74), rgba(20,20,20,.18)),
+        url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=90") center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 44px;
+      color: #fff;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      font-size: clamp(48px, 6.6vw, 92px);
+      line-height: .93;
+      letter-spacing: -.075em;
+      font-weight: 900;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin-top: 22px;
+      color: rgba(255,255,255,.78);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .hero-aside {
+      align-self: end;
+      justify-self: end;
+      width: min(420px, calc(100% - 44px));
+      margin: 0 22px 22px 0;
+      padding: 18px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.92);
+      color: var(--text);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-aside-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-aside strong { display: block; font-size: 28px; letter-spacing: -.04em; }
+
+    .hero-aside span { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    .search-panel {
+      margin-top: -26px;
+      position: relative;
+      z-index: 4;
+      padding: 16px;
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .search-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+    .search-tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-weight: 800;
+      font-size: 14px;
+      transition: background .28s var(--ease), color .28s var(--ease);
+    }
+
+    .tab.active { color: #fff; background: var(--text); }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 10px;
+    }
+
+    .field {
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      transition: border-color .28s var(--ease), background .28s var(--ease);
+    }
+
+    .field:focus-within { background: #fff; border-color: var(--green); }
+
+    .field label { margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .field input, .field select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .search-btn, .primary-btn, .secondary-btn, .lead-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: transform .28s var(--ease), background .28s var(--ease), color .28s var(--ease), opacity .28s var(--ease), filter .28s var(--ease);
+      will-change: transform;
+    }
+
+    .search-btn, .primary-btn, .lead-open-btn { color: #fff; background: var(--green); }
+
+    .search-btn:hover, .primary-btn:hover, .lead-open-btn:hover {
+      transform: translateY(-2px);
+      background: var(--green-dark);
+    }
+
+    .secondary-btn { background: var(--surface-2); color: var(--text); }
+
+    .secondary-btn:hover {
+      transform: translateY(-2px);
+      background: #dfe1db;
+    }
+
+    .search-btn:active, .primary-btn:active, .secondary-btn:active, .lead-open-btn:active {
+      transform: translateY(0) scale(.99);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      max-width: 720px;
+      font-size: clamp(34px, 4.6vw, 64px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+
+    .section-desc {
+      max-width: 480px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .projects-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chip.active { color: #fff; background: var(--text); border-color: var(--text); }
+
+    .result-count { flex: 0 0 auto; color: var(--muted); font-size: 14px; font-weight: 800; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .object-card {
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+    }
+
+    .object-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .object-image {
+      position: relative;
+      height: 248px;
+      overflow: hidden;
+      background: var(--surface-2);
+      isolation: isolate;
+    }
+
+    .object-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 42 40 22l25 20v25H49V51H31v16H15V42Z' fill='none' stroke='%2396968f' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M31 67V51h18v16' fill='none' stroke='%2396968f' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / 78px 78px no-repeat,
+        linear-gradient(135deg, #ecece6, #dfe3dc);
+    }
+
+    .object-image img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s var(--ease);
+    }
+
+    .object-image.image-error img { display: none; }
+
+    .object-card:hover .object-image img { transform: scale(1.04); }
+
+    .object-badges {
+      position: absolute;
+      z-index: 2;
+      left: 12px;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .fav {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      font-size: 18px;
+      transition: background .28s var(--ease), color .28s var(--ease), transform .28s var(--ease);
+    }
+
+    .fav:hover { transform: translateY(-1px); }
+    .fav.active { color: #fff; background: var(--danger); }
+
+    .object-body { padding: 18px; }
+
+    .object-meta { color: var(--muted); font-size: 13px; font-weight: 800; }
+
+    .object-title {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 900;
+    }
+
+    .object-address { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .object-price {
+      margin-top: 18px;
+      font-size: 27px;
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 900;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .object-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .object-specs span {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #3e3e3a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .object-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+
+    .object-actions button, .object-actions a { min-height: 44px; border-radius: 14px; font-size: 13px; }
+
+    .no-results {
+      display: none;
+      padding: 30px;
+      text-align: center;
+      border-radius: 22px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .no-results.show { display: block; }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    .stat {
+      min-height: 145px;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .stat strong { display: block; font-size: 38px; line-height: 1; letter-spacing: -.055em; }
+
+    .stat span { display: block; margin-top: 12px; color: var(--muted); line-height: 1.45; font-weight: 700; }
+
+    .banner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; align-items: stretch; }
+
+    .banner-main {
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 34px;
+      border-radius: 28px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(20,20,20,.72), rgba(20,20,20,.10)),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1300&q=90") center / cover;
+    }
+
+    .banner-main h2 {
+      max-width: 620px;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: .93;
+      letter-spacing: -.06em;
+      font-weight: 900;
+    }
+
+    .banner-main p { max-width: 540px; margin-top: 16px; color: rgba(255,255,255,.78); line-height: 1.55; font-weight: 600; }
+
+    .banner-side { display: grid; gap: 16px; }
+
+    .mini-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .mini-card strong { display: block; font-size: 36px; line-height: 1; letter-spacing: -.06em; }
+    .mini-card span { display: block; margin-top: 12px; color: var(--muted); line-height: 1.5; font-weight: 600; }
+
+    .mortgage { background: var(--surface-2); }
+
+    .mortgage-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 18px; align-items: stretch; }
+
+    .mortgage-info, .calculator {
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 30px;
+    }
+
+    .mortgage-info h2, .contacts-info h2, .lead-panel h2 {
+      max-width: 620px;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: .93;
+      letter-spacing: -.06em;
+      font-weight: 900;
+    }
+
+    .mortgage-info p, .contacts-info p {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .mortgage-list { display: grid; gap: 10px; margin-top: 24px; list-style: none; }
+
+    .mortgage-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    .mortgage-list span { color: var(--green); }
+
+    .calc-title { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 16px; }
+
+    .calc-title h3 { font-size: 28px; letter-spacing: -.04em; }
+
+    .range-field { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--surface-2); }
+
+    .range-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .range-top span:first-child { color: var(--muted); }
+
+    .range-top strong, .payment-value, .payment-grid strong {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--green); }
+
+    .payment-box { margin-top: 16px; padding: 22px; border-radius: 20px; background: var(--green); color: #fff; }
+
+    .payment-box small { color: rgba(255,255,255,.72); font-weight: 700; }
+
+    .payment-value {
+      margin-top: 8px;
+      font-size: clamp(42px, 5vw, 64px);
+      line-height: .95;
+      letter-spacing: -.07em;
+      font-weight: 900;
+    }
+
+    .payment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+
+    .payment-grid div { min-width: 0; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.12); }
+
+    .payment-grid strong { display: block; margin-top: 4px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+
+    .lead-section { padding-top: 0; }
+
+    .lead-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 16px;
+      align-items: stretch;
+      padding: 28px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(15,90,58,.96), rgba(10,61,41,.96)),
+        url("https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1200&q=90") center / cover;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .lead-panel p {
+      max-width: 520px;
+      margin-top: 14px;
+      color: rgba(255,255,255,.76);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .lead-form {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.94);
+      color: var(--text);
+    }
+
+    .lead-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .lead-field {
+      display: grid;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+    }
+
+    .lead-field:focus-within { background: #fff; border-color: var(--green); }
+
+    .lead-field label { color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .lead-field input, .lead-field select {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .consent {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .consent input { margin-top: 2px; accent-color: var(--green); }
+
+    .consent a, .privacy-link {
+      color: var(--green);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lead-object-note {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .lead-object-note.show { display: block; }
+
+    .contacts-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: stretch; }
+
+    .contacts-info, .map-card {
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .contacts-info { padding: 30px; }
+
+    .contact-list { display: grid; gap: 10px; margin-top: 24px; }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--green);
+      font-weight: 900;
+    }
+
+    .contact-row strong { display: block; font-size: 15px; }
+
+    .contact-row span span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    .map-card {
+      position: relative;
+      min-height: 500px;
+      background: #e8ebe4;
+    }
+
+    .map-frame {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: saturate(.9) contrast(.98);
+      background: #e8ebe4;
+    }
+
+    .map-label {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.93);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 44px rgba(0,0,0,.12);
+    }
+
+    .map-label strong { display: block; font-size: 20px; }
+
+    .map-label span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .map-label a {
+      margin-top: 12px;
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer { padding: 42px 0 24px; background: var(--text); color: #fff; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .footer h3 { margin-bottom: 12px; font-size: 13px; color: rgba(255,255,255,.52); }
+
+    .footer p, .footer a, .footer button {
+      color: rgba(255,255,255,.70);
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .footer button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    .footer a:hover, .footer button:hover { color: #fff; }
+
+    .footer ul { display: grid; gap: 8px; list-style: none; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      color: rgba(255,255,255,.44);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,.82);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0,0,0,.58);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-card {
+      width: min(840px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: 0 28px 90px rgba(0,0,0,.28);
+      animation: modalIn .24s var(--ease) both;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-img { height: 360px; overflow: hidden; }
+
+    .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-body { padding: 26px; }
+
+    .modal-top { display: flex; justify-content: space-between; gap: 18px; align-items: start; }
+
+    .modal-title {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: .98;
+      letter-spacing: -.06em;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .modal-text { margin-top: 14px; color: var(--muted); line-height: 1.6; font-weight: 600; }
+
+    .modal-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+
+    .modal-spec { padding: 14px; border-radius: 14px; background: var(--surface-2); }
+
+    .modal-spec small { display: block; color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .modal-spec strong { display: block; margin-top: 5px; font-weight: 900; }
+
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .policy-modal-content {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .policy-modal-content ul { padding-left: 18px; }
+
+    .policy-modal-content li + li { margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--text);
+      color: #fff;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity .28s var(--ease), transform .28s var(--ease);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .bottom-mobile-bar { display: none; }
+
+    @media (max-width: 1060px) {
+      .header-inner { grid-template-columns: 1fr auto; }
+      .nav, .header-city, .header-actions .phone-btn { display: none; }
+      .menu-btn { display: grid; }
+      .hero-card, .banner, .mortgage-grid, .lead-panel, .contacts-grid { grid-template-columns: 1fr; }
+      .hero-aside { justify-self: start; margin-left: 22px; }
+      .cards-grid, .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .search-row { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 28px, 1280px); }
+
+      .header-inner { height: 66px; }
+
+      .brand { font-size: 23px; }
+
+      .brand-mark { width: 32px; height: 32px; }
+
+      .brand-mark svg { width: 22px; height: 22px; }
+
+      .mobile-menu { top: 66px; }
+
+      section { padding: 54px 0; }
+
+      .hero { padding: 22px 0 46px; }
+
+      .hero-card {
+        min-height: 620px;
+        border-radius: 26px;
+        background:
+          linear-gradient(180deg, rgba(20,20,20,.30), rgba(20,20,20,.84)),
+          url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=90") center / cover;
+      }
+
+      .hero-content { padding: 24px; }
+
+      .hero h1 { font-size: clamp(44px, 14vw, 64px); }
+
+      .hero p { font-size: 15px; }
+
+      .hero-aside {
+        width: calc(100% - 28px);
+        margin: -32px 14px 14px;
+        padding: 15px;
+      }
+
+      .hero-aside strong { font-size: 24px; }
+
+      .search-panel { margin-top: -8px; border-radius: 22px; padding: 12px; }
+
+      .search-row, .cards-grid, .stats-strip, .footer-grid, .payment-grid, .modal-specs, .lead-form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .field, .search-btn { min-height: 54px; }
+
+      .section-head { display: grid; gap: 14px; margin-bottom: 20px; }
+
+      .section-title { font-size: clamp(34px, 11vw, 50px); }
+
+      .section-desc { font-size: 15px; }
+
+      .projects-toolbar { display: grid; gap: 12px; }
+
+      .object-image { height: 255px; }
+
+      .object-title { font-size: 21px; }
+
+      .object-actions { grid-template-columns: 1fr; }
+
+      .banner-main { min-height: 430px; padding: 24px; border-radius: 24px; }
+
+      .mini-card { padding: 20px; }
+
+      .mortgage-info, .calculator, .lead-panel, .contacts-info { padding: 22px; border-radius: 24px; }
+
+      .mortgage-list li { display: grid; }
+
+      .range-top { display: grid; gap: 4px; }
+
+      .payment-value { font-size: clamp(36px, 11vw, 48px); }
+
+      .map-card { min-height: 420px; border-radius: 24px; }
+
+      .map-label { left: 12px; right: 12px; bottom: 12px; }
+
+      .footer-bottom { display: grid; gap: 8px; }
+
+      .modal { padding: 10px; align-items: end; }
+
+      .modal-card { border-radius: 24px 24px 0 0; max-height: 94vh; }
+
+      .modal-img { height: 230px; }
+
+      .modal-body { padding: 20px; }
+
+      .modal-actions { display: grid; }
+
+      .modal-actions .primary-btn, .modal-actions .secondary-btn { width: 100%; }
+
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 80px;
+        max-width: none;
+        text-align: center;
+      }
+
+      .bottom-mobile-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 75;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 20px;
+        background: rgba(255,255,255,.92);
+        box-shadow: 0 16px 40px rgba(0,0,0,.14);
+        backdrop-filter: blur(16px);
+      }
+
+      .bottom-mobile-bar a {
+        min-height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .bottom-mobile-bar a:first-child { background: var(--surface-2); }
+
+      .bottom-mobile-bar a:last-child { color: #fff; background: var(--green); }
+    }
+
+    @media (max-width: 360px) {
+      .payment-value { font-size: 34px; }
+      .object-price { font-size: 24px; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .object-card:hover, .primary-btn:hover, .secondary-btn:hover, .phone-btn:hover, .lead-open-btn:hover {
+        transform: none;
+      }
+      .object-card:hover .object-image img { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand js-scroll" aria-label="Росток — главная">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 27V13" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round"></path>
+            <path d="M16 14.5C10.6 14.3 7 10.8 6.1 5.8c6.3-.35 10.3 3.1 9.9 8.7Z" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linejoin="round"></path>
+            <path d="M16.2 17.6c5.8-.2 9.2-4 9.7-9.6-6.2.2-10.1 3.8-9.7 9.6Z" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span>Росток</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация по сайту">
+        <a href="#catalog" class="js-scroll">Квартиры</a>
+        <a href="#projects" class="js-scroll">Проекты</a>
+        <a href="#mortgage" class="js-scroll">Ипотека</a>
+        <a href="#contacts" class="js-scroll">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-city">Москва и область</span>
+        <a class="phone-btn" href="tel:+79778968477">+7 977 896-84-77</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+    <a href="#catalog" class="js-scroll">Квартиры <span>→</span></a>
+    <a href="#projects" class="js-scroll">Проекты <span>→</span></a>
+    <a href="#mortgage" class="js-scroll">Ипотека <span>→</span></a>
+    <a href="#contacts" class="js-scroll">Контакты <span>→</span></a>
+    <a href="tel:+79778968477">Позвонить <span>☎</span></a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <h1>Квартиры, дома и офисы для жизни и инвестиций</h1>
+            <p>Поможем выбрать квартиру, дом, участок или офис под ваш бюджет и район. Покажем варианты, которые действительно стоит смотреть.</p>
+          </div>
+
+          <div class="hero-aside">
+            <div class="hero-aside-top">
+              <div>
+                <strong>6 объектов</strong>
+                <span>в стартовом каталоге</span>
+              </div>
+              <span>от 95 тыс ₽</span>
+            </div>
+            <button class="primary-btn js-scroll" type="button" data-target="#catalog" style="width:100%;">Смотреть каталог</button>
+          </div>
+        </div>
+
+        <div class="search-panel" id="catalog">
+          <div class="search-tabs" aria-label="Тип объекта">
+            <button class="tab active" type="button" data-type="all">Все</button>
+            <button class="tab" type="button" data-type="Квартира">Квартиры</button>
+            <button class="tab" type="button" data-type="Дом">Дома</button>
+            <button class="tab" type="button" data-type="Участок">Участки</button>
+            <button class="tab" type="button" data-type="Офис">Офисы</button>
+          </div>
+
+          <div class="search-row">
+            <div class="field">
+              <label for="minPrice">Цена от</label>
+              <input id="minPrice" type="number" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="maxPrice">Цена до</label>
+              <input id="maxPrice" type="number" min="0" value="45000000">
+            </div>
+            <div class="field">
+              <label for="sortPrice">Сортировка</label>
+              <select id="sortPrice" aria-label="Сортировка объектов">
+                <option value="popular">Сначала популярные</option>
+                <option value="asc">Сначала дешевле</option>
+                <option value="desc">Сначала дороже</option>
+              </select>
+            </div>
+            <button class="search-btn" type="button" id="resetFilters">Сбросить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Недвижимость в Москве и ближайшем Подмосковье</h2>
+          </div>
+          <p class="section-desc">Выберите объект по цене, типу и расположению. В карточках — фото, адрес, параметры и стоимость.</p>
+        </div>
+
+        <div class="projects-toolbar">
+          <div class="chips" aria-label="Быстрые фильтры">
+            <button class="chip active" type="button" data-tag="all">Все объекты</button>
+            <button class="chip" type="button" data-tag="у парка">У парка</button>
+            <button class="chip" type="button" data-tag="для семьи">Для семьи</button>
+            <button class="chip" type="button" data-tag="аренда">Аренда</button>
+            <button class="chip" type="button" data-tag="центр">Центр</button>
+          </div>
+          <div class="result-count" id="resultCount">Найдено: 6</div>
+        </div>
+
+        <div class="cards-grid" id="propertiesGrid">
+          <!-- Здесь динамически генерируются карточки через JavaScript -->
+        </div>
+        <div class="no-results" id="noResults">Ничего не найдено. Попробуйте изменить цену или категорию.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container stats-strip">
+        <div class="stat"><strong>6</strong><span>объектов в первом каталоге</span></div>
+        <div class="stat"><strong>МСК</strong><span>Москва и ближайшая область</span></div>
+        <div class="stat"><strong>24/7</strong><span>каталог доступен в любое время</span></div>
+        <div class="stat"><strong>Цена</strong><span>быстрый отбор по бюджету</span></div>
+      </div>
+    </section>
+
+    <section id="offers">
+      <div class="container banner">
+        <article class="banner-main">
+          <h2>Актуальное предложение: дом в Новой Москве</h2>
+          <p>Подходит для семьи, которая хочет больше пространства, террасу и участок, но не готова уезжать далеко от города.</p>
+        </article>
+
+        <div class="banner-side">
+          <div class="mini-card">
+            <strong>от 9,8 млн ₽</strong>
+            <span>Квартиры в Москве рядом с парками и метро.</span>
+          </div>
+          <div class="mini-card">
+            <strong>95 тыс ₽/мес</strong>
+            <span>Аренда апартаментов в районе Сокол.</span>
+          </div>
+          <div class="mini-card">
+            <strong>5,4 млн ₽</strong>
+            <span>Участок под строительство дома у леса.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mortgage" id="mortgage">
+      <div class="container mortgage-grid">
+        <div class="mortgage-info">
+          <h2>Ипотека без лишней бюрократии</h2>
+          <p>Посчитайте примерный платёж и обсудите покупку с консультантом. Для точного решения нужно будет проверить банк, объект и документы.</p>
+          <ul class="mortgage-list">
+            <li>Первый взнос <span>до 90% цены</span></li>
+            <li>Срок <span>до 30 лет</span></li>
+            <li>Формат <span>квартира / дом</span></li>
+            <li>Консультация <span>по телефону</span></li>
+          </ul>
+        </div>
+
+        <div class="calculator">
+          <div class="calc-title">
+            <h3>Калькулятор</h3>
+            <span class="badge">предварительно</span>
+          </div>
+
+          <div class="range-field">
+            <div class="range-top"><span>Стоимость объекта</span><strong id="costLabel">12,8 млн ₽</strong></div>
+            <input id="costRange" type="range" min="3000000" max="45000000" step="100000" value="12800000">
+          </div>
+
+          <div class="range-field">
+            <div class="range-top"><span>Первоначальный взнос</span><strong id="initialLabel">2,5 млн ₽</strong></div>
+            <input id="initialRange" type="range" min="0" max="11520000" step="100000" value="2500000">
+          </div>
+
+          <div class="range-field">
+            <div class="range-top"><span>Срок</span><strong id="yearsLabel">20 лет</strong></div>
+            <input id="yearsRange" type="range" min="1" max="30" step="1" value="20">
+          </div>
+
+          <div class="range-field">
+            <div class="range-top"><span>Ставка</span><strong id="rateLabel">9,4%</strong></div>
+            <input id="rateRange" type="range" min="3" max="18" step="0.1" value="9.4">
+          </div>
+
+          <div class="payment-box">
+            <small>Ежемесячный платёж</small>
+            <div class="payment-value" id="paymentValue">95 тыс ₽</div>
+            <div class="payment-grid">
+              <div><small>кредит</small><strong id="creditValue">10,3 млн ₽</strong></div>
+              <div><small>срок</small><strong id="termValue">20 лет</strong></div>
+              <div><small>ставка</small><strong id="rateValue">9,4%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lead-section" id="lead">
+      <div class="container">
+        <div class="lead-panel">
+          <div>
+            <h2>Оставить заявку на подбор или просмотр</h2>
+            <p>Напишите имя, телефон и примерный бюджет. Мы свяжемся, уточним задачу и предложим подходящие варианты по Москве и области.</p>
+          </div>
+
+          <form class="lead-form" id="leadForm">
+            <div class="lead-object-note" id="leadObjectNote"></div>
+            <input type="hidden" id="leadObjectInput" value="">
+
+            <div class="lead-form-row">
+              <div class="lead-field">
+                <label for="leadName">Имя</label>
+                <input id="leadName" name="name" type="text" autocomplete="name" placeholder="Например, Анна" required>
+              </div>
+              <div class="lead-field">
+                <label for="leadPhone">Телефон</label>
+                <input id="leadPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+              </div>
+            </div>
+
+            <div class="lead-form-row">
+              <div class="lead-field">
+                <label for="leadBudget">Бюджет</label>
+                <select id="leadBudget" name="budget">
+                  <option value="до 10 млн ₽">до 10 млн ₽</option>
+                  <option value="10–20 млн ₽">10–20 млн ₽</option>
+                  <option value="20–35 млн ₽">20–35 млн ₽</option>
+                  <option value="35+ млн ₽">35+ млн ₽</option>
+                  <option value="аренда">аренда</option>
+                </select>
+              </div>
+              <div class="lead-field">
+                <label for="leadGoal">Цель</label>
+                <select id="leadGoal" name="goal">
+                  <option value="Купить">Купить</option>
+                  <option value="Снять">Снять</option>
+                  <option value="Инвестиция">Инвестиция</option>
+                  <option value="Посмотреть объект">Посмотреть объект</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="consent">
+              <input id="leadConsent" type="checkbox" required>
+              <span>Я согласен на обработку персональных данных и ознакомлен с <a href="#" id="privacyInlineLink">Политикой конфиденциальности</a>.</span>
+            </label>
+
+            <button class="primary-btn" type="submit">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <h2>Офис Росток в Москве</h2>
+          <p>Позвоните, чтобы обсудить покупку, аренду, ипотеку или подбор объекта в нужном районе Москвы.</p>
+
+          <div class="contact-list">
+            <a class="contact-row" href="tel:+79778968477">
+              <span class="contact-icon">☎</span>
+              <span><strong>+7 977 896-84-77</strong><span>ежедневно с 10:00 до 20:00</span></span>
+            </a>
+            <a class="contact-row" href="mailto:info@rostok.ru">
+              <span class="contact-icon">@</span>
+              <span><strong>info@rostok.ru</strong><span>почта для вопросов по объектам</span></span>
+            </a>
+            <div class="contact-row">
+              <span class="contact-icon">м</span>
+              <span><strong>Москва, ул. Миллионщикова, 20</strong><span>встреча по предварительной записи</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe class="map-frame" src="https://yandex.ru/map-widget/v1/?ll=37.664900%2C55.672900&z=16" title="Офис Росток на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-label">
+            <strong>Москва, ул. Миллионщикова, 20</strong>
+            <span>Офис агентства Росток. Встреча по предварительной записи.</span>
+            <a href="https://yandex.ru/maps/?ll=37.664900%2C55.672900&amp;z=16&amp;pt=37.664900%2C55.672900%2Cpm2grm" target="_blank" rel="noopener">Открыть карту</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand js-scroll" style="color:#fff;">
+          <span class="brand-mark" style="background:#fff;color:#141414;">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 27V13" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round"></path>
+              <path d="M16 14.5C10.6 14.3 7 10.8 6.1 5.8c6.3-.35 10.3 3.1 9.9 8.7Z" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linejoin="round"></path>
+              <path d="M16.2 17.6c5.8-.2 9.2-4 9.7-9.6-6.2.2-10.1 3.8-9.7 9.6Z" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>Росток</span>
+        </a>
+        <p style="margin-top:14px;">Агентство недвижимости в Москве и области. Подбор, аренда, покупка, ипотечная консультация.</p>
+      </div>
+
+      <div>
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="#catalog" class="js-scroll">Квартиры</a></li>
+          <li><a href="#projects" class="js-scroll">Проекты</a></li>
+          <li><a href="#mortgage" class="js-scroll">Ипотека</a></li>
+          <li><a href="#contacts" class="js-scroll">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Услуги</h3>
+        <ul>
+          <li><a href="#catalog" class="js-scroll">Подбор недвижимости</a></li>
+          <li><a href="#mortgage" class="js-scroll">Ипотечный расчёт</a></li>
+          <li><a href="#lead" class="js-scroll">Заявка на подбор</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Контакты</h3>
+        <ul>
+          <li><a href="tel:+79778968477">+7 977 896-84-77</a></li>
+          <li><a href="mailto:info@rostok.ru">info@rostok.ru</a></li>
+          <li><a href="#contacts" class="js-scroll">Москва, ул. Миллионщикова, 20</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span><a href="#" id="privacyFooterLink">Политика конфиденциальности</a> · ИНН 7728451902 · ОГРНИП 326774600000000</span>
+      <span>Информация на сайте носит ознакомительный характер и не является публичной офертой (Ст. 437 ГК РФ).</span>
+    </div>
+  </footer>
+
+  <div class="bottom-mobile-bar">
+    <a href="#catalog" class="js-scroll">Каталог</a>
+    <a href="tel:+79778968477">Позвонить</a>
+  </div>
+
+  <div class="modal" id="propertyModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-img">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <p class="modal-text" id="modalText"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-actions">
+          <button class="primary-btn" type="button" id="modalLeadBtn">Оставить заявку на просмотр</button>
+          <a class="secondary-btn" id="modalWhatsApp" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <button class="secondary-btn" type="button" id="favoriteFromModal">Добавить в избранное</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="policyModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+      <div class="modal-body">
+        <div class="modal-top">
+          <h2 class="modal-title" id="policyTitle">Политика конфиденциальности</h2>
+          <button class="modal-close" id="policyClose" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <div class="policy-modal-content">
+          <p>Оператор: Ременчик Елизавета Дмитриевна, ИНН 7728451902, ОГРНИП 326774600000000. Адрес: Москва, ул. Миллионщикова, 20.</p>
+          <p>Сайт собирает имя, телефон, выбранный бюджет, цель обращения и выбранный объект только для обратной связи, подбора недвижимости и записи на просмотр.</p>
+          <ul>
+            <li>Данные не публикуются и не передаются третьим лицам без необходимости обработки заявки.</li>
+            <li>Пользователь может отозвать согласие, написав на info@rostok.ru.</li>
+            <li>Отправляя форму, пользователь подтверждает согласие на обработку указанных данных.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const properties = [
+      {
+        id: 1,
+        title: "Квартира у парка Фили",
+        type: "Квартира",
+        deal: "Продажа",
+        price: 12800000,
+        area: 64,
+        rooms: "2",
+        floor: "8 / 18",
+        address: "Москва, район Филёвский парк",
+        image: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото гостиной в квартире у парка Фили",
+        description: "Светлая квартира рядом с зелёным районом и удобным выездом к центру. Подходит для семьи или спокойной долгосрочной аренды.",
+        tags: ["у парка", "для семьи"]
+      },
+      {
+        id: 2,
+        title: "Дом с террасой в Новой Москве",
+        type: "Дом",
+        deal: "Продажа",
+        price: 24500000,
+        area: 148,
+        rooms: "5",
+        floor: "2 этажа",
+        address: "Новая Москва, 35 минут до МКАД",
+        image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото дома с террасой в Новой Москве",
+        description: "Дом с террасой, большим остеклением и участком под сад. Формат для семьи, которой нужно больше воздуха и пространства.",
+        tags: ["для семьи", "дом"]
+      },
+      {
+        id: 3,
+        title: "Апартаменты на Соколе",
+        type: "Квартира",
+        deal: "Аренда",
+        price: 95000,
+        area: 51,
+        rooms: "1",
+        floor: "12 / 22",
+        address: "Москва, район Сокол",
+        image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото апартаментов с современным интерьером на Соколе",
+        description: "Апартаменты с современным интерьером, панорамными окнами и быстрым доступом к центру Москвы.",
+        tags: ["аренда", "метро рядом"]
+      },
+      {
+        id: 4,
+        title: "Участок рядом с лесом",
+        type: "Участок",
+        deal: "Продажа",
+        price: 5400000,
+        area: 900,
+        rooms: "—",
+        floor: "ИЖС",
+        address: "Подмосковье, западное направление",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото участка рядом с лесом в Подмосковье",
+        description: "Ровный участок для строительства дома в тихом месте рядом с лесом и загородной инфраструктурой.",
+        tags: ["у парка", "участок"]
+      },
+      {
+        id: 5,
+        title: "Офис у Чистых прудов",
+        type: "Офис",
+        deal: "Аренда",
+        price: 180000,
+        area: 112,
+        rooms: "4",
+        floor: "3 / 7",
+        address: "Москва, Чистопрудный бульвар",
+        image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото офисного пространства у Чистых прудов",
+        description: "Офисное пространство с переговорной, зонами отдыха и удобным расположением в центре Москвы.",
+        tags: ["аренда", "центр"]
+      },
+      {
+        id: 6,
+        title: "Квартира в Сокольниках",
+        type: "Квартира",
+        deal: "Продажа",
+        price: 9800000,
+        area: 58,
+        rooms: "2",
+        floor: "6 / 16",
+        address: "Москва, район Сокольники",
+        image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1100&q=90",
+        alt: "Фото квартиры с балконом в Сокольниках",
+        description: "Уютная квартира с балконом, детской площадкой во дворе и парком в пешей доступности.",
+        tags: ["у парка", "для семьи"]
+      }
+    ];
+
+    const state = { type: "all", tag: "all" };
+    const likedObjects = new Set();
+
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const propertiesGrid = document.getElementById("propertiesGrid");
+    const noResults = document.getElementById("noResults");
+    const resultCount = document.getElementById("resultCount");
+    const minPrice = document.getElementById("minPrice");
+    const maxPrice = document.getElementById("maxPrice");
+    const sortPrice = document.getElementById("sortPrice");
+    const resetFilters = document.getElementById("resetFilters");
+    const toast = document.getElementById("toast");
+
+    const modal = document.getElementById("propertyModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalImage = document.getElementById("modalImage");
+    const modalSpecs = document.getElementById("modalSpecs");
+    const favoriteFromModal = document.getElementById("favoriteFromModal");
+    const modalLeadBtn = document.getElementById("modalLeadBtn");
+    const modalWhatsApp = document.getElementById("modalWhatsApp");
+
+    const leadForm = document.getElementById("leadForm");
+    const leadObjectNote = document.getElementById("leadObjectNote");
+    const leadObjectInput = document.getElementById("leadObjectInput");
+    const leadGoal = document.getElementById("leadGoal");
+
+    const policyModal = document.getElementById("policyModal");
+    const policyClose = document.getElementById("policyClose");
+    const privacyFooterLink = document.getElementById("privacyFooterLink");
+    const privacyInlineLink = document.getElementById("privacyInlineLink");
+
+    let currentProperty = null;
+
+    const formatPrice = (value) => {
+      if (value >= 1000000) {
+        const millions = value / 1000000;
+        return `${Number.isInteger(millions) ? millions : millions.toFixed(1).replace(".", ",")} млн ₽`;
+      }
+      return `${value.toLocaleString("ru-RU")} ₽`;
+    };
+
+    const formatMessagePrice = (value) => {
+      if (value >= 1000000) {
+        const millions = value / 1000000;
+        return `${Number.isInteger(millions) ? millions : millions.toFixed(1).replace(".", ",")} млн рублей`;
+      }
+      return `${value.toLocaleString("ru-RU")} рублей`;
+    };
+
+    const formatCompactMoney = (value) => {
+      if (value >= 1000000) {
+        const millions = value / 1000000;
+        return `${Number.isInteger(millions) ? millions : millions.toFixed(1).replace(".", ",")} млн ₽`;
+      }
+      if (value >= 1000) {
+        return `${Math.round(value / 1000).toLocaleString("ru-RU")} тыс ₽`;
+      }
+      return `${Math.round(value).toLocaleString("ru-RU")} ₽`;
+    };
+
+    const getObjectMessage = (property) => `Здравствуйте! Меня интересует ${property.title} за ${formatMessagePrice(property.price)}.`;
+
+    const getWhatsAppLink = (property) => `https://wa.me/79778968477?text=${encodeURIComponent(getObjectMessage(property))}`;
+
+    const debounce = (callback, delay = 350) => {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => callback(...args), delay);
+      };
+    };
+
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.rostokToastTimer);
+      window.rostokToastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    };
+
+    const scrollToTarget = (selector) => {
+      const target = document.querySelector(selector);
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 78;
+      window.scrollTo({ top, behavior: "smooth" });
+      mobileMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("locked");
+    };
+
+    document.querySelectorAll(".js-scroll").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const target = link.dataset.target || link.getAttribute("href");
+        if (target && target !== "#") {
+          scrollToTarget(target);
+        }
+      });
+    });
+
+    menuBtn.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("locked", open);
+    });
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    }, { passive: true });
+
+    const createPropertyCard = (property) => {
+      const tag = property.tags[0] || property.type;
+      const liked = likedObjects.has(property.id);
+
+      return `
+        <article class="object-card">
+          <div class="object-image">
+            <img src="${property.image}" alt="${property.alt}" loading="lazy" onerror="this.closest('.object-image').classList.add('image-error'); this.remove();">
+            <div class="object-badges">
+              <span class="badge">${tag}</span>
+              <button class="fav ${liked ? "active" : ""}" type="button" data-id="${property.id}" aria-label="Добавить в избранное">${liked ? "♥" : "♡"}</button>
+            </div>
+          </div>
+          <div class="object-body">
+            <div class="object-meta">${property.type} · ${property.deal}</div>
+            <h3 class="object-title">${property.title}</h3>
+            <div class="object-address">${property.address}</div>
+            <div class="object-price">${formatPrice(property.price)}</div>
+            <div class="object-specs">
+              <span>${property.area} м²</span>
+              <span>${property.rooms} комн.</span>
+              <span>${property.floor}</span>
+            </div>
+            <div class="object-actions">
+              <button class="primary-btn open-property" type="button" data-id="${property.id}">Подробнее</button>
+              <a class="secondary-btn" href="${getWhatsAppLink(property)}" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `;
+    };
+
+    const renderProperties = () => {
+      const min = Number(minPrice.value || 0);
+      const max = Number(maxPrice.value || Infinity);
+      const sort = sortPrice.value;
+
+      let list = properties.filter((property) => {
+        const typeMatch = state.type === "all" || property.type === state.type;
+        const tagMatch = state.tag === "all" || property.tags.includes(state.tag);
+        const priceMatch = property.price >= min && property.price <= max;
+        return typeMatch && tagMatch && priceMatch;
+      });
+
+      if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
+
+      propertiesGrid.innerHTML = list.map(createPropertyCard).join("");
+      resultCount.textContent = `Найдено: ${list.length}`;
+      noResults.classList.toggle("show", list.length === 0);
+
+      document.querySelectorAll(".open-property").forEach((button) => {
+        button.addEventListener("click", () => openProperty(Number(button.dataset.id)));
+      });
+
+      document.querySelectorAll(".fav").forEach((button) => {
+        button.addEventListener("click", () => toggleFavorite(Number(button.dataset.id)));
+      });
+    };
+
+    const updateFavoriteUI = (id) => {
+      document.querySelectorAll(`.fav[data-id="${id}"]`).forEach((button) => {
+        const active = likedObjects.has(id);
+        button.classList.toggle("active", active);
+        button.textContent = active ? "♥" : "♡";
+      });
+
+      if (currentProperty && currentProperty.id === id) {
+        favoriteFromModal.textContent = likedObjects.has(id) ? "Удалить из избранного" : "Добавить в избранное";
+      }
+    };
+
+    const toggleFavorite = (id) => {
+      if (likedObjects.has(id)) {
+        likedObjects.delete(id);
+        showToast("Удалено из избранного");
+      } else {
+        likedObjects.add(id);
+        showToast("Добавлено в избранное");
+      }
+      updateFavoriteUI(id);
+    };
+
+    const setLeadObject = (property) => {
+      if (!property) {
+        leadObjectInput.value = "";
+        leadObjectNote.textContent = "";
+        leadObjectNote.classList.remove("show");
+        return;
+      }
+
+      leadObjectInput.value = property.title;
+      leadObjectNote.textContent = `Заявка по объекту: ${property.title} · ${formatPrice(property.price)}`;
+      leadObjectNote.classList.add("show");
+      leadGoal.value = "Посмотреть объект";
+    };
+
+    const openProperty = (id) => {
+      const property = properties.find((item) => item.id === id);
+      if (!property) return;
+
+      currentProperty = property;
+      modalTitle.textContent = property.title;
+      modalText.textContent = property.description;
+      modalImage.src = property.image;
+      modalImage.alt = property.alt;
+      modalWhatsApp.href = getWhatsAppLink(property);
+      favoriteFromModal.textContent = likedObjects.has(property.id) ? "Удалить из избранного" : "Добавить в избранное";
+      modalSpecs.innerHTML = `
+        <div class="modal-spec"><small>цена</small><strong>${formatPrice(property.price)}</strong></div>
+        <div class="modal-spec"><small>тип</small><strong>${property.type}</strong></div>
+        <div class="modal-spec"><small>сделка</small><strong>${property.deal}</strong></div>
+        <div class="modal-spec"><small>адрес</small><strong>${property.address}</strong></div>
+      `;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+    };
+
+    const closeModal = () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+    };
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    favoriteFromModal.addEventListener("click", () => {
+      if (!currentProperty) return;
+      toggleFavorite(currentProperty.id);
+    });
+
+    modalLeadBtn.addEventListener("click", () => {
+      if (!currentProperty) return;
+      setLeadObject(currentProperty);
+      closeModal();
+      scrollToTarget("#lead");
+      setTimeout(() => document.getElementById("leadName").focus(), 450);
+    });
+
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        state.type = button.dataset.type;
+        renderProperties();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        state.tag = button.dataset.tag;
+        renderProperties();
+      });
+    });
+
+    const debouncedRenderProperties = debounce(renderProperties, 350);
+
+    [minPrice, maxPrice].forEach((element) => {
+      element.addEventListener("input", debouncedRenderProperties);
+      element.addEventListener("change", renderProperties);
+    });
+
+    sortPrice.addEventListener("change", renderProperties);
+
+    resetFilters.addEventListener("click", () => {
+      minPrice.value = 0;
+      maxPrice.value = 45000000;
+      sortPrice.value = "popular";
+      state.type = "all";
+      state.tag = "all";
+      document.querySelectorAll(".tab").forEach((item) => item.classList.toggle("active", item.dataset.type === "all"));
+      document.querySelectorAll(".chip").forEach((item) => item.classList.toggle("active", item.dataset.tag === "all"));
+      renderProperties();
+      showToast("Фильтры сброшены");
+    });
+
+    const costRange = document.getElementById("costRange");
+    const initialRange = document.getElementById("initialRange");
+    const yearsRange = document.getElementById("yearsRange");
+    const rateRange = document.getElementById("rateRange");
+    const costLabel = document.getElementById("costLabel");
+    const initialLabel = document.getElementById("initialLabel");
+    const yearsLabel = document.getElementById("yearsLabel");
+    const rateLabel = document.getElementById("rateLabel");
+    const paymentValue = document.getElementById("paymentValue");
+    const creditValue = document.getElementById("creditValue");
+    const termValue = document.getElementById("termValue");
+    const rateValue = document.getElementById("rateValue");
+
+    const calculateMortgage = () => {
+      const cost = Number(costRange.value);
+      const initialMax = Math.floor(cost * 0.9);
+
+      initialRange.max = String(initialMax);
+      if (Number(initialRange.value) > initialMax) {
+        initialRange.value = String(initialMax);
+      }
+
+      const initial = Number(initialRange.value);
+      const years = Number(yearsRange.value);
+      const rate = Number(rateRange.value);
+
+      const principal = Math.max(cost - initial, 0);
+      const months = years * 12;
+      const monthlyRate = rate / 100 / 12;
+      const payment = monthlyRate
+        ? (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1)
+        : principal / months;
+
+      costLabel.textContent = formatCompactMoney(cost);
+      initialLabel.textContent = formatCompactMoney(initial);
+      yearsLabel.textContent = `${years} лет`;
+      rateLabel.textContent = `${rate.toLocaleString("ru-RU")}%`;
+
+      paymentValue.textContent = formatCompactMoney(payment || 0);
+      creditValue.textContent = formatCompactMoney(principal);
+      termValue.textContent = `${years} лет`;
+      rateValue.textContent = `${rate.toLocaleString("ru-RU")}%`;
+    };
+
+    [costRange, initialRange, yearsRange, rateRange].forEach((element) => {
+      element.addEventListener("input", calculateMortgage);
+    });
+
+    leadForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const consent = document.getElementById("leadConsent").checked;
+      const object = leadObjectInput.value;
+
+      if (!name || !phone) {
+        showToast("Заполните имя и телефон");
+        return;
+      }
+
+      if (!consent) {
+        showToast("Нужно согласие на обработку персональных данных");
+        return;
+      }
+
+      showToast(object ? `Заявка по объекту «${object}» отправлена` : "Заявка отправлена");
+      leadForm.reset();
+      setLeadObject(null);
+    });
+
+    const openPolicy = (event) => {
+      event.preventDefault();
+      policyModal.classList.add("open");
+      policyModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+    };
+
+    const closePolicy = () => {
+      policyModal.classList.remove("open");
+      policyModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+    };
+
+    [privacyFooterLink, privacyInlineLink].forEach((link) => {
+      if (link) link.addEventListener("click", openPolicy);
+    });
+
+    policyClose.addEventListener("click", closePolicy);
+    policyModal.addEventListener("click", (event) => {
+      if (event.target === policyModal) closePolicy();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+      if (event.key === "Escape" && policyModal.classList.contains("open")) closePolicy();
+    });
+
+    renderProperties();
+    calculateMortgage();
+  </script>
+</body>
+</html>
